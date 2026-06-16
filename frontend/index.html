@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LoL 構成強度予測</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>LoL 構成強度予測</h1>
+    <p class="subtitle">競技データ (2024–2025) × LightGBM + SHAP</p>
+  </header>
+
+  <main>
+    <div class="comp-grid">
+
+      <!-- Blue Side -->
+      <section class="team blue-team">
+        <h2><span class="dot blue"></span>Blue Side</h2>
+        <div class="slots" id="slots-blue">
+          <!-- JS で生成 -->
+        </div>
+      </section>
+
+      <!-- Center -->
+      <section class="result-panel">
+        <div class="vs-label">VS</div>
+        <button id="predict-btn" disabled>予測する</button>
+
+        <div id="result-area" class="result-area hidden">
+          <!-- 全体勝率バー -->
+          <div class="win-bar-wrap">
+            <div class="bar-blue" id="bar-blue"></div>
+            <div class="bar-red"  id="bar-red"></div>
+          </div>
+          <div class="prob-labels">
+            <span id="prob-blue" class="prob blue">—</span>
+            <span id="prob-red"  class="prob red">—</span>
+          </div>
+          <div id="verdict" class="verdict"></div>
+
+          <!-- レーン別 -->
+          <div class="lane-section">
+            <div class="lane-title">レーン別マッチアップ</div>
+            <div id="lane-rows"></div>
+          </div>
+
+          <!-- 主因 -->
+          <div class="factors-section">
+            <div class="lane-title">勝率の主な要因</div>
+            <ul id="key-factors"></ul>
+          </div>
+        </div>
+
+        <button id="reset-btn" class="reset-btn">リセット</button>
+      </section>
+
+      <!-- Red Side -->
+      <section class="team red-team">
+        <h2><span class="dot red"></span>Red Side</h2>
+        <div class="slots" id="slots-red">
+          <!-- JS で生成 -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>データ: Oracle's Elixir 2024–2025 | モデル: LightGBM + SHAP | 予測は統計的傾向であり確定的な勝敗ではありません</p>
+  </footer>
+
+  <script src="/static/champion_names_ja.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

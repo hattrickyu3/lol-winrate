@@ -1,0 +1,13 @@
+# 大容量データ（Gitに入れない）
+data/raw/
+data/processed/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE
+.vscode/
+.idea/

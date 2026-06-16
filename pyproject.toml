@@ -1,0 +1,15 @@
+[project]
+name = "lol-winrate"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.2",
+    "pyarrow>=17.0",
+    "scikit-learn>=1.5",
+    "lightgbm>=4.5",
+    "shap>=0.46",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "joblib>=1.4",
+    "numpy>=2.0",
+]
